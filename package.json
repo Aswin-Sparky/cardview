@@ -1,0 +1,27 @@
+{
+  "name": "cardview",
+  "version": "0.1.0",
+  "description": "Retrieve your card name and include it in your README file. 📇",
+  "main": "index.js",
+  "author": "Aswin Sparky",
+  "license": "Apache-2.0",
+  "scripts": {
+    "deploy:dev": "vercel",
+    "deploy:prod": "vercel --prod",
+    "develop": "vercel dev",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@types/jest": "^26.0.15",
+    "@types/prettier": "^2.1.5",
+    "@vercel/node": "^1.8.4",
+    "jest": "^26.6.3",
+    "prettier": "^2.1.2",
+    "ts-jest": "^26.4.4",
+    "typescript": "^4.0.5"
+  },
+  "dependencies": {
+    "hero-patterns": "^2.1.0",
+    "isomorphic-unfetch": "^3.1.0"
+  }
+}
