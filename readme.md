@@ -9,9 +9,9 @@
 
 A few months ago, GitHub introduced a new feature called Magic README, which allows a README.md file to be displayed directly on your GitHub profile. This file can showcase your skills, portfolio, projects, and more.
 
-Cardivo is a serverless, dynamic name card generator built with SVG (Scalable Vector Graphics). It allows you to create and customize your own profile card and embed it directly into your Magic README.
+Cardview is a serverless, dynamic name card generator built with SVG (Scalable Vector Graphics). It allows you to create and customize your own profile card and embed it directly into your Magic README.
 
-Cardivo is developed using TypeScript and powered by serverless functions hosted on Vercel. The project is fully deployed and live on the Vercel platform.
+Cardview is developed using TypeScript and powered by serverless functions hosted on Vercel. The project is fully deployed and live on the Vercel platform.
 
 # How to use this?
 
@@ -43,7 +43,7 @@ There are several options you can use, and the options is:
 
 > NB: Remove the square bracket
 
-Pattern in Cardivo, i'm used the [Hero Pattern](https://github.com/lowmess/hero-patterns) package which is developed by [Lowmess](https://github.com/lowmess/), and here the list:
+Pattern in Cardview, i'm used the [Hero Pattern](https://github.com/lowmess/hero-patterns) package which is developed by [Lowmess](https://github.com/lowmess/), and here the list:
 
 | Pattern          | Value            |
 | ---------------- | ---------------- |
@@ -65,7 +65,7 @@ Pattern in Cardivo, i'm used the [Hero Pattern](https://github.com/lowmess/hero-
 
 # Example
 
-This is example of using cardivo:
+This is example of using Cardview:
 
 Markdown content:
 
