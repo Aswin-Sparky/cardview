@@ -1,8 +1,15 @@
 {
-  "redirects": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "fonts/**",
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
     {
-      "source": "/",
-      "destination": "https://github.com/A-S-W-I-N-S-P-A-R-K-Y/cardview"
+      "source": "/api/(.*)",
+      "destination": "/api/index"
     }
   ]
 }

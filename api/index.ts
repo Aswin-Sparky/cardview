@@ -1,43 +1,10 @@
-import { NowRequest, NowResponse } from '@vercel/node';
-import { cardRender } from '../utils/card';
-import toBase64ImageUrl from "../utils/toBase64"
+import { app } from '../src/api/app.js';
 
-export default async function render(req: NowRequest, res: NowResponse) {
-    try {
-        const { name, description, image, backgroundColor, iconColor, site, fontColor, pattern, opacity, colorPattern, instagram, linkedin, github, twitter, disableAnimation  } = req.query;
-        
-        const _linkedin = linkedin ?? ''
-        const _instagram = instagram ?? ''
-        const _twitter = twitter ?? ''
-        const _github = github ?? ''
-        const _site = site ?? ''
-        const __disableAnimation = disableAnimation ?? 'false'
-        const _image = await toBase64ImageUrl(image)
-
-        const card = cardRender({
-            name,
-            description,
-            iconColor,
-            backgroundColor,
-            _image,
-            pattern,
-            colorPattern,
-            _site,
-            fontColor,
-            opacity,
-            _instagram,
-            _linkedin,
-            _github,
-            _twitter,
-            __disableAnimation
-        });
-
-        res.setHeader('Content-type', 'image/svg+xml');
-        return res.send(card);
-    } catch (e) {
-        return res.send({
-            status: 'err',
-            message: e.message
-        });
-    }
-}
+/**
+ * Vercel Serverless Function entrypoint (Web Standard Fetch handler via Hono).
+ * Handles GET /api, POST /api/render, GET /api/themes, /api/layouts, /api/animations, etc.
+ */
+export const GET = (request: Request) => app.fetch(request);
+export const POST = (request: Request) => app.fetch(request);
+export const OPTIONS = (request: Request) => app.fetch(request);
+export default app;

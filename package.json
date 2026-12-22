@@ -1,27 +1,61 @@
 {
   "name": "cardview",
-  "version": "0.1.0",
-  "description": "Retrieve your card name and include it in your README file. 📇",
-  "main": "index.js",
-  "author": "Aswin Sparky",
+  "version": "2.0.0",
+  "description": "Next-generation, extensible, native SVG profile card generation engine with 64 themes, 16 layouts, and 23 animations.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./api": {
+      "types": "./dist/api/index.d.ts",
+      "import": "./dist/api/index.js",
+      "require": "./dist/api/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "fonts",
+    "readme.md",
+    "LICENSE"
+  ],
+  "author": "Aswin Sparky & Cardview Contributors",
   "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "develop": "vercel dev",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src api tests",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/server.js",
     "deploy:dev": "vercel",
     "deploy:prod": "vercel --prod",
-    "develop": "vercel dev",
-    "test": "jest"
-  },
-  "devDependencies": {
-    "@types/jest": "^26.0.15",
-    "@types/prettier": "^2.1.5",
-    "@vercel/node": "^1.8.4",
-    "jest": "^26.6.3",
-    "prettier": "^2.1.2",
-    "ts-jest": "^26.4.4",
-    "typescript": "^4.0.5"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
   },
   "dependencies": {
-    "hero-patterns": "^2.1.0",
-    "isomorphic-unfetch": "^3.1.0"
+    "@hono/node-server": "^1.13.7",
+    "hono": "^4.6.14",
+    "uqr": "^0.1.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.16.0",
+    "@types/node": "^22.10.1",
+    "eslint": "^9.16.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
   }
 }
