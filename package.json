@@ -27,7 +27,7 @@
   "author": "Aswin Sparky & Cardview Contributors",
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=20.0.0"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
